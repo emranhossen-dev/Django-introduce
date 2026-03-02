@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Contact</h1>
+    <p>Share your project brief and expected outcomes. I will reply with a practical execution plan.</p>
+</section>
+<section class="card">
+    <form class="form-grid" method="post" action="#">
+        {% csrf_token %}
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" placeholder="Your name" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="you@example.com" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+
+        <button class="btn btn-primary" type="submit">Send Message</button>
+    </form>
+</section>
+{% endblock %}

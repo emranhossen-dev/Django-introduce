@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if project %}
+<section class="page-head">
+    <p class="chip">{{ project.category }}</p>
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.summary }}</p>
+</section>
+<section class="card">
+    <h2>Tech Stack</h2>
+    <div class="tag-list">
+        {% for tag in project.tags %}
+        <span>{{ tag }}</span>
+        {% endfor %}
+    </div>
+</section>
+{% else %}
+<section class="page-head">
+    <h1>Project Not Found</h1>
+    <p>The requested project entry does not exist in the current frontend dataset.</p>
+</section>
+{% endif %}
+{% endblock %}

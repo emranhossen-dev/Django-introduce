@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Services</h1>
+    <p>Execution-focused services for high-quality web product delivery.</p>
+</section>
+<section class="card-grid compact">
+    {% for service in services %}
+    <article class="card reveal">
+        <h2>{{ service.name }}</h2>
+        <p>{{ service.desc }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

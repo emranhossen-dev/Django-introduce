@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if blog %}
+<section class="page-head">
+    <p class="muted">{{ blog.date }}</p>
+    <h1>{{ blog.title }}</h1>
+    <p>{{ blog.excerpt }}</p>
+</section>
+<section class="card">
+    <h2>Article Preview</h2>
+    <p>
+        This is a frontend placeholder page. In the backend phase, this section will render
+        rich content, markdown, tags, and related posts from the database.
+    </p>
+</section>
+{% else %}
+<section class="page-head">
+    <h1>Article Not Found</h1>
+    <p>The requested blog entry does not exist in the current frontend dataset.</p>
+</section>
+{% endif %}
+{% endblock %}

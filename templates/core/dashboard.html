@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Dashboard</h1>
+    <p>Welcome, {{ request.user.username }}. This is the frontend preview of the admin-facing experience.</p>
+</section>
+<section class="two-col">
+    <article class="card">
+        <h2>Quick Actions</h2>
+        <p>Manage projects, publish blog posts, update services, and review incoming contact requests.</p>
+    </article>
+    <article class="card">
+        <h2>System Status</h2>
+        <p>Frontend is active. Backend modules (API, analytics, queue, caching) can be connected next.</p>
+    </article>
+</section>
+{% endblock %}

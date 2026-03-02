@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Projects</h1>
+    <p>Selected engineering projects centered on scalability, security, and user value.</p>
+</section>
+<section class="card-grid">
+    {% for project in projects %}
+    <article class="card reveal">
+        <p class="chip">{{ project.category }}</p>
+        <h2>{{ project.title }}</h2>
+        <p>{{ project.summary }}</p>
+        <div class="tag-list">
+            {% for tag in project.tags %}
+            <span>{{ tag }}</span>
+            {% endfor %}
+        </div>
+        <a href="{% url 'core:project_detail' project.slug %}">View project</a>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

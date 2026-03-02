@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site_title|default:"Emran Hossen | Portfolio" }}</title>
+    <meta name="description" content="Portfolio of Emran Hossen - Django full-stack developer focused on scalable web architecture, API systems, and secure deployments.">
+    <meta name="keywords" content="Emran Hossen, Django Developer, Full Stack, Portfolio, API, DevOps">
+    <meta name="author" content="Emran Hossen">
+    <meta property="og:title" content="{{ site_title|default:'Emran Hossen | Portfolio' }}">
+    <meta property="og:description" content="Explore projects, services, and engineering insights from Emran Hossen.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    {% include "partials/navbar.html" %}
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_script %}{% endblock %}
+</body>
+</html>
